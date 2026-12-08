@@ -1,0 +1,28 @@
+{
+  "stem": "fig5",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T18:42:45.402911+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig5.pdf",
+      "sha256": "0bf92f7f47fdfd81db62ee896d7ea30aefc5c26f5b4fa38744b82f66df153156"
+    },
+    "svg": {
+      "file": "fig5.svg",
+      "sha256": "15ec2414b6bd81391376a27d826377529da126d57aa43ed2b01e37bd447f7ba1"
+    },
+    "png": {
+      "file": "fig5.png",
+      "sha256": "d17d50133335db711d7f773d56de3b48415d3bb7bef36eca04da1fc8fad56148"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "20a17f10cc650a7e4c35075b078e10fe60bcea81bfede93077e5c3f0fb3e5fa4"
+    }
+  ],
+  "notes": "V2 Fig 5 (NEW) convergence bounds and U*DeltaR normalization from frozen Tables 2-3"
+}

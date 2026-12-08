@@ -1,0 +1,135 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, fit, backgrounds}
+
+% Okabe-Ito colorblind-safe publication palette
+\definecolor{oiBlue}{HTML}{0072B2}
+\definecolor{oiBlueBg}{HTML}{EFF6FB}
+\definecolor{oiGreen}{HTML}{009E73}
+\definecolor{oiGreenBg}{HTML}{EEF8F4}
+\definecolor{oiOrange}{HTML}{D55E00}
+\definecolor{oiOrangeBg}{HTML}{FDF2EB}
+\definecolor{oiPurple}{HTML}{CC79A7}
+\definecolor{oiPurpleBg}{HTML}{FAF1F6}
+\definecolor{oiGold}{HTML}{B87D00}
+\definecolor{oiGoldBg}{HTML}{FDF8EA}
+\definecolor{oiSlate}{HTML}{2C3E50}
+\definecolor{oiSlateBg}{HTML}{F4F6F8}
+
+\newcommand{\btitle}[1]{{\rmfamily\fontsize{9.8}{11.5}\selectfont\bfseries #1}}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\rmfamily\fontsize{9.5}{11.5}\selectfont,
+  >=Stealth,
+  line cap=round,
+  line join=round,
+  oarr/.style={->, line width=1.15pt, rounded corners=3pt},
+  lblpill/.style={
+    font=\rmfamily\fontsize{8.8}{10.2}\selectfont\bfseries,
+    fill=white, inner sep=2.2pt, rounded corners=1.5pt, align=center
+  },
+  box/.style={
+    draw=#1, fill=#1Bg, line width=1.05pt, rounded corners=3.5pt,
+    inner sep=6.5pt, align=center
+  },
+  hdr/.style={
+    font=\rmfamily\fontsize{10.2}{12}\selectfont\bfseries, anchor=west
+  },
+  layerframe/.style={
+    draw=#1, fill=#1Bg!42!white, line width=1.15pt, dashed, rounded corners=5pt,
+    inner sep=10pt
+  }
+]
+
+% =====================================================================
+% PANEL (a) LEFT: BLOCH yz-PLANE WITNESS (unit radius = 2.65 cm)
+% Parametric plot in fourth quadrant keeps frame compact and 100% inside P1box
+% =====================================================================
+\coordinate (O) at (0, 0);
+
+\draw[->, oiSlate, line width=0.95pt] (-0.40, 0) -- (3.35, 0) node[right] {$z$};
+\draw[->, oiSlate, line width=0.95pt] (0, -3.20) -- (0, 0.55) node[above] {$y$};
+
+% Parametric ideal pi/2 Bloch quadrant trajectory (zero arc keyword)
+\draw[dashed, oiBlue, line width=1.20pt]
+  plot[domain=0:-90, samples=64, variable=\t] ({2.65*cos(\t)}, {2.65*sin(\t)});
+
+% Initial and ideal states along cardinal axes
+\draw[->, oiBlue, line width=2.0pt] (O) -- (2.65, 0)
+  node[lblpill, text=oiBlue, above=3pt, pos=0.55] {$\rho_0$: $(0,1)$};
+
+\draw[->, oiSlate, line width=2.0pt] (O) -- (0, -2.65)
+  node[lblpill, text=oiSlate, left=4pt, pos=0.68] {$\Phi_\infty(\rho_0)$:\\$y=-1$};
+
+% Exact U=2 finite-width state: y_2 = -0.696509 -> -1.846 cm, z_2 = +0.20739 -> +0.550 cm
+\coordinate (PU2) at (0.550, -1.846);
+\draw[oiOrange!65, dashed, line width=0.95pt] (0, -1.846) -| (PU2);
+\draw[->, oiOrange, line width=1.9pt] (O) -- (PU2);
+\fill[oiOrange] (PU2) circle[radius=2.6pt];
+
+% Orthogonal --| callout for ideal curve placed safely at top-right ABOVE axis
+\node[lblpill, text=oiBlue, draw=oiBlue!50, line width=0.65pt, anchor=west] (rotlbl) at (2.85, 0.58)
+  {Ideal $\pi/2$ rotation};
+\draw[oarr, oiBlue] (rotlbl.south) |- ({2.65*cos(-36)}, {2.65*sin(-36)});
+
+% Orthogonal --| callout card for finite pulse U=2 placed cleanly below with zero overlap
+\node[box=oiOrange, text width=3.35cm, anchor=west] (u2card) at (1.55, -2.65) {
+  \btitle{Finite Pulse ($U=2$)}\\[2pt]
+  $y_U \approx -0.69651$\\
+  $z_U \approx +0.20739$
+};
+\draw[oarr, oiOrange] (u2card.west) -| (PU2);
+
+% =====================================================================
+% PANEL (b) RIGHT: INTERACTION-PICTURE CONJUGATION MECHANISM (STRICT --|)
+% =====================================================================
+\node[box=oiSlate, text width=6.15cm, minimum height=1.18cm, anchor=north west] (drift)
+  at (6.75, 0.35) {
+  \btitle{Dephasing Drift $\mathcal{L}$ ($D_{yz} = \mathrm{diag}(-1,0)$)}\\[2pt]
+  Damps transverse $y$ at rate $1$; leaves $z=1$ invariant
+};
+
+\node[box=oiGreen, text width=6.15cm, minimum height=1.18cm, below=0.45cm of drift] (ctrl) {
+  \btitle{Control Rotation $\mathcal{A}$ ($A_{yz} = \bigl(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\bigr)$)}\\[2pt]
+  $[A_{yz},D_{yz}] \neq 0$ rotates dissipative eigendirections
+};
+
+\node[box=oiOrange, text width=6.15cm, minimum height=1.22cm, below=0.45cm of ctrl] (defect) {
+  \btitle{Conjugation Defect Operator $\mathcal{K}_\theta$}\\[2pt]
+  $\mathcal{K}_\theta = e^{\theta\mathcal{A}}\!\bigl(\int_0^1 e^{-v\theta\mathcal{A}}\mathcal{L}e^{v\theta\mathcal{A}}\mathrm{d}v - \mathcal{L}\bigr)e^{h\mathcal{L}}$
+};
+
+\node[box=oiPurple, text width=6.15cm, minimum height=1.18cm, below=0.45cm of defect] (law) {
+  \btitle{Sharp Inverse-Amplitude Response}\\[2pt]
+  $\lim_{U\to\infty} \frac{\mathrm{Tr}[\sigma_y(\Phi_U-\Phi_\infty)(\rho_0)]}{\theta/U} = \frac{1}{2}$ ($\kappa = \frac{1}{2} > 0$)
+};
+
+\draw[oarr, oiSlate]  (drift.south) -- (ctrl.north);
+\draw[oarr, oiGreen]  (ctrl.south) -- (defect.north);
+\draw[oarr, oiOrange] (defect.south) -- (law.north);
+
+% Panel headers aligned cleanly at same y!
+\node[hdr, text=oiBlue] (P1title) at (-1.55, 1.30)
+  {(a) Qubit $yz$ Bloch Plane ($\theta=\pi/2$, $\delta=\theta/U$)};
+\node[hdr, text=oiPurple] (P2title) at ($(drift.north west |- P1title.base)$)
+  {(b) Interaction-Picture Ordering Defect Mechanism};
+
+% Bottom of P1box aligned flush with bottom of law!
+\begin{scope}[on background layer]
+  \coordinate (P1SW) at (-1.55, 0 |- law.south);
+  \coordinate (P1NE) at (5.65, 0 |- rotlbl.north);
+  \node[layerframe=oiBlue, fit=(P1title)(P1SW)(P1NE)(u2card)] (P1box) {};
+  \node[layerframe=oiPurple, fit=(P2title)(drift)(ctrl)(defect)(law)] (P2box) {};
+\end{scope}
+
+% Clean orthogonal cross-panel connector from Panel (b) defect to Panel (a) u2card
+\draw[oarr, oiOrange, dashed, line width=1.15pt]
+  (defect.west) -| ($(P1box.east)!0.50!(P2box.west)$) |- (u2card.east);
+
+\end{tikzpicture}
+\end{document}

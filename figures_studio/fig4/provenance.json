@@ -1,0 +1,28 @@
+{
+  "stem": "fig4",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T18:41:15.420484+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig4.pdf",
+      "sha256": "07e6f811062276651aea5c32680adfaa57c12b36321d985ed6459a4a5cf10de5"
+    },
+    "svg": {
+      "file": "fig4.svg",
+      "sha256": "3c33dc4c0227345963786819722b0806726924a4e5223129ede47a48d5755e71"
+    },
+    "png": {
+      "file": "fig4.png",
+      "sha256": "b6ff05c074c6ae766cdadd3e5a74753fe7aff9830debd3da3e187d8bf043bf4d"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "20a17f10cc650a7e4c35075b078e10fe60bcea81bfede93077e5c3f0fb3e5fa4"
+    }
+  ],
+  "notes": "V2 Fig 4 inverse-amplitude sharpness scaling from frozen Table 3"
+}

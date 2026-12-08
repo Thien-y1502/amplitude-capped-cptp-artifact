@@ -1,0 +1,28 @@
+{
+  "stem": "fig3",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T18:42:42.392898+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig3.pdf",
+      "sha256": "1f1dcb7a16cc41c2006ca490b00533549032f680506e01f7c7b768ceec3a1c34"
+    },
+    "svg": {
+      "file": "fig3.svg",
+      "sha256": "c37dae09b58d1f4fd2fd36a781f032ea78aa34bc1e46a0b91c2f2fe0f85c6493"
+    },
+    "png": {
+      "file": "fig3.png",
+      "sha256": "f4919275b1384467fd56f252de0be4b0e80d11bee3f24c8e42ddfb1678f96265"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "plot_data.csv",
+      "sha256": "70a2f32ad59c387177a9fb7745fbe27f9af7a4ce33143bb6a14a06822603d935"
+    }
+  ],
+  "notes": "V2 Fig 3 canonical four-factor allocation from frozen Table 2"
+}

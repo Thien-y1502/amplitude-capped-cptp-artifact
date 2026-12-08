@@ -1,0 +1,25 @@
+{
+  "title": "Amplitude-Capped Regularization of Impulsive CPTP Words: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)",
+  "description": "Exact feasibility thresholds, minimum-l1 time reallocation, CPTP channel stability bounds, and sharp inverse-amplitude conjugation defect verification for impulsive open-system quantum control words.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "version": "1.0.0",
+  "keywords": [
+    "quantum-control",
+    "gksl",
+    "cptp",
+    "amplitude-cap",
+    "path-signatures"
+  ],
+  "creators": [
+    {
+      "name": "Nguyen, Minh Tuan",
+      "affiliation": "Posts and Telecommunications Institute of Technology (PTIT)"
+    },
+    {
+      "name": "Bui, Phi Hung",
+      "affiliation": "Posts and Telecommunications Institute of Technology (PTIT)"
+    }
+  ]
+}
