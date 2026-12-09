@@ -168,7 +168,7 @@
 \coordinate (midGap23) at ($(L2box.south)!0.50!(L3box.north)$);
 \coordinate (src23L)  at ($(alloc.south) + (-2.00cm, 0)$);
 \coordinate (leftGutter) at ($(L2box.west) + (-0.28cm, 0)$);
-\draw[oarr, oiGreen, line width=1.25pt] (src23L) -- (src23L |- midGap23) -| (leftGutter) |- (upper.west);
+\draw[oarr, oiGreen, line width=1.25pt] (src23L) -- (src23L |- midGap23) -- (leftGutter |- midGap23) |- (upper.west);
 
 \coordinate (drop23R) at ($(sharp.north) + (1.35cm, 0)$);
 \coordinate (src23R)  at ($(cptp.south) + (-1.20cm, 0)$);

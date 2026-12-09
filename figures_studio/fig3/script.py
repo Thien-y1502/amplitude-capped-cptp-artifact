@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
 
-KIT_DIR = Path(r"<LOCAL_WORKSPACE_REDACTED>")
+KIT_DIR = Path(r"<LOCAL_PATH_SCRUBBED>")
 sys.path.insert(0, str(KIT_DIR))
 import q1_figure_kit as qk  # noqa: E402
 
