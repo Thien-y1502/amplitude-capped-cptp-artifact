@@ -1,0 +1,52 @@
+{
+  "commuting_z_control": {
+    "U_tested": [
+      2,
+      10,
+      250
+    ],
+    "max_obs_err": 5.551115123125783e-17,
+    "min_obs_err": 0.0,
+    "U250_obs_err": 5.551115123125783e-17,
+    "U250_ratio_over_delta": 8.834874115176434e-15,
+    "U2_thm2_spec_bound": 20.540099158813465,
+    "U2_cor1_trace_bound": 2.2214414690791835,
+    "U2_state_l1_err": 0.0,
+    "min_choi_eig_across_all": 0.0,
+    "max_tp_residual": 0.0
+  },
+  "amp_damp_detuned_qubit": {
+    "U_tested": [
+      2,
+      10,
+      50,
+      250
+    ],
+    "max_obs_err": 0.07200515375595273,
+    "min_obs_err": 0.00042885421031690907,
+    "U250_obs_err": 0.00042885421031690907,
+    "U250_ratio_over_delta": 0.06825426743770738,
+    "U2_thm2_spec_bound": 14.979088613563695,
+    "U2_cor1_trace_bound": 1.8849555921538765,
+    "U2_state_l1_err": 0.36539491568032967,
+    "min_choi_eig_across_all": 3.103589222145009e-05,
+    "max_tp_residual": 2.7194799110210365e-16
+  },
+  "two_qubit_ising_damping": {
+    "U_tested": [
+      2,
+      10,
+      50,
+      250
+    ],
+    "max_obs_err": 0.0799705786642014,
+    "min_obs_err": 0.0011953849054890386,
+    "U250_obs_err": 0.0011953849054890386,
+    "U250_ratio_over_delta": 0.19025141660601863,
+    "U2_thm2_spec_bound": 261.518653006788,
+    "U2_cor1_trace_bound": 4.841001274137726,
+    "U2_state_l1_err": 0.7702566518055949,
+    "min_choi_eig_across_all": 8.853055615047517e-09,
+    "max_tp_residual": 5.596036544934895e-16
+  }
+}

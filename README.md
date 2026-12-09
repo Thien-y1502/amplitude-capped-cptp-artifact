@@ -2,7 +2,7 @@
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
-Exact feasibility thresholds, minimum-l1 time reallocation, CPTP channel stability bounds, and sharp inverse-amplitude conjugation defect verification for impulsive open-system quantum control words.
+Exact feasibility thresholds, minimum-l1 time reallocation, CPTP channel stability bounds, multi-regime stress tests, and sharp inverse-amplitude conjugation defect verification.
 
 ## Repository Structure
 
