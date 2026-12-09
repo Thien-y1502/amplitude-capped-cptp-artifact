@@ -33,6 +33,10 @@
     font=\rmfamily\fontsize{8.8}{10.2}\selectfont\bfseries,
     fill=white, inner sep=2.2pt, rounded corners=1.5pt, align=center
   },
+  lbladj/.style={
+    font=\rmfamily\fontsize{8.8}{10.2}\selectfont\bfseries,
+    inner sep=1.5pt, align=center
+  },
   box/.style={
     draw=#1, fill=#1Bg, line width=1.05pt, rounded corners=3.5pt,
     inner sep=6.5pt, align=center
@@ -61,10 +65,10 @@
 
 % Initial and ideal states along cardinal axes
 \draw[->, oiBlue, line width=2.0pt] (O) -- (2.65, 0)
-  node[lblpill, text=oiBlue, above=3pt, pos=0.55] {$\rho_0$: $(0,1)$};
+  node[lbladj, text=oiBlue, above=3pt, pos=0.55] {$\rho_0$: $(0,1)$};
 
 \draw[->, oiSlate, line width=2.0pt] (O) -- (0, -2.65)
-  node[lblpill, text=oiSlate, left=4pt, pos=0.68] {$\Phi_\infty(\rho_0)$:\\$y=-1$};
+  node[lbladj, text=oiSlate, left=4pt, pos=0.68] {$\Phi_\infty(\rho_0)$:\\$y=-1$};
 
 % Exact U=2 finite-width state: y_2 = -0.696509 -> -1.846 cm, z_2 = +0.20739 -> +0.550 cm
 \coordinate (PU2) at (0.550, -1.846);

@@ -28,7 +28,7 @@ thm2_bnd = np.array([float(r["thm2_spec_bound"]) for r in rows])
 theta_half = math.pi / 4.0  # theta / 2 = pi / 4 = 0.78539816
 
 preset = qk.apply_style("ieee_journal", base_font=9.8, title_font=10.2, tick_font=9.2, legend_font=8.8)
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(preset["width_2col"], 3.35), constrained_layout=True)
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(preset["width_2col"], 3.45), constrained_layout=True)
 
 # Panel (a): U-normalized response U*E(U) and superoperator spectral norm U*||Phi_U - Phi_inf||_2
 ax1.semilogx(U_vals, u_E, marker="o", linestyle="-", color=qk.OI["blue"], label=r"$U \cdot E(U)$ (observable response)")
@@ -40,15 +40,14 @@ ax1.set_ylim(0.55, 1.15)
 ax1.set_xlabel(r"Amplitude cap $U$")
 ax1.set_ylabel(r"$U$-normalized discrepancy")
 ax1.set_title(r"(a) $U \cdot \Delta\mathscr{R}$ and Superoperator Scaling")
-ax1.legend(loc="upper left", ncol=1)
 
 qk.ortho_callout(
     ax1,
     r"Observable limit $\pi/4$" + "\n" + r"($0.7837$ at $U=250$)",
     xy=(250.0, u_E[-1]),
-    xytext=(48.0, 0.65),
+    xytext=(150.0, 0.65),
     color=qk.OI["blue"],
-    mode="vh",
+    mode="hv",
     fontsize=9.0,
 )
 
@@ -64,16 +63,17 @@ ax2.set_ylim(1.8e-3, 180.0)
 ax2.set_xlabel(r"Amplitude cap $U$")
 ax2.set_ylabel(r"Bound vs. observed discrepancy")
 ax2.set_title(r"(b) Analytic Upper Bounds vs. Recorded Checks")
-ax2.legend(loc="upper right", fontsize=8.6)
+qk.place_top_legend(fig, ncol=3, y=1.01, fontsize=8.6, top_margin=0.77)
 
-qk.ortho_callout(
+qk.add_clean_lateral_callout(
     ax2,
-    r"$44.2\times$ bound-to-obs" + "\n" + r"gap at $U=250$",
     xy=(250.0, thm2_bnd[-1]),
-    xytext=(24.0, 0.0085),
+    xytext=(145.0, 5.5),
+    text=r"$44.2\times$ bound-to-obs" + "\n" + r"gap at $U=250$",
     color=qk.OI["orange"],
-    mode="hv",
-    fontsize=9.0,
+    side="left",
+    shrinkB=5.0,
+    fontsize=8.8,
 )
 
 qk.export_figure(

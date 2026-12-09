@@ -25,7 +25,7 @@ E_vals = np.array([float(r["E_U"]) for r in rows])
 ratio_vals = np.array([float(r["E_over_delta"]) for r in rows])
 
 preset = qk.apply_style("ieee_journal", base_font=9.8, title_font=10.2, tick_font=9.2, legend_font=9.0)
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(preset["width_2col"], 3.15), constrained_layout=True)
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(preset["width_2col"], 3.35), constrained_layout=True)
 
 # Panel (a): Log-log error E(U) vs leading asymptotic law theta / (2U)
 ax1.loglog(U_vals, E_vals, marker="o", linestyle="-", color=qk.OI["blue"], label=r"Recorded response error $E(U)$")
@@ -36,7 +36,6 @@ ax1.set_ylim(2.2e-3, 6.0e-1)
 ax1.set_xlabel(r"Amplitude cap $U$")
 ax1.set_ylabel(r"Absolute response error $E(U)$")
 ax1.set_title(r"(a) Exact $O(U^{-1})$ Decay ($\theta = \pi/2$)")
-ax1.legend(loc="lower left")
 
 qk.ortho_callout(
     ax1,
@@ -57,7 +56,7 @@ ax2.set_ylim(0.37, 0.525)
 ax2.set_xlabel(r"Amplitude cap $U$")
 ax2.set_ylabel(r"Normalized error $E(U)/\delta$")
 ax2.set_title(r"(b) Convergence to $\mathrm{Tr}[\sigma_y\mathcal{K}_{\pi/2}(\rho_0)] = 1/2$")
-ax2.legend(loc="lower right")
+qk.place_top_legend(fig, ncol=2, y=1.01, fontsize=9.0)
 
 qk.ortho_callout(
     ax2,

@@ -24,7 +24,7 @@ ell = np.array([float(r["ell_j"]) for r in rows], dtype=float)
 s_star = np.array([float(r["s_star_j"]) for r in rows], dtype=float)
 
 preset = qk.apply_style("ieee_journal", base_font=9.8, title_font=10.2, tick_font=9.2, legend_font=9.0)
-fig, ax = plt.subplots(figsize=(preset["width_1col"] * 1.48, 3.25), constrained_layout=True)
+fig, ax = plt.subplots(figsize=(preset["width_1col"] * 1.48, 3.35), constrained_layout=True)
 
 bw = 0.25
 ax.bar(idx - bw, tau, width=bw, color=qk.OI["blue"], edgecolor="#1E293B", linewidth=0.6, label=r"Original duration $\tau_j$")
@@ -35,11 +35,11 @@ qk.style_axes(ax, grid="major")
 ax.set_xticks(idx)
 ax.set_xticklabels([r"$j=1$" + "\n(drift)", r"$j=2$" + "\n(surplus)", r"$j=3$" + "\n(deficient)", r"$j=4$" + "\n(ideal kick)"])
 ax.set_xlim(0.45, 4.55)
-ax.set_ylim(0.0, 0.72)
+ax.set_ylim(0.0, 0.62)
 ax.set_xlabel(r"Chronological factor index $j$ ($h=1$, $U=1$, $V_c=0.80$)")
 ax.set_ylabel(r"Normalized factor duration")
 ax.set_title(r"Minimum-$\ell_1$ Duration Reallocation ($\mathcal{J}_U^\star = 2D = 0.90$)")
-ax.legend(loc="upper right", ncol=1)
+qk.place_top_legend(fig, ncol=2, y=1.01, fontsize=8.8)
 
 qk.ortho_callout(
     ax,

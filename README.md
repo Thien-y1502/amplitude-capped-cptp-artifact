@@ -1,8 +1,8 @@
-# Amplitude-Capped Regularization of Impulsive CPTP Words
+# Amplitude-Capped Regularization of Impulsive CPTP Words — Reproducibility & Figure Artifact
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
-Exact feasibility thresholds, minimum-l1 time reallocation, CPTP channel stability bounds, multi-regime stress tests, and sharp inverse-amplitude conjugation defect verification.
+Exact time reallocation, CPTP response bounds, and inverse-amplitude scaling scripts and figure pipelines.
 
 ## Repository Structure
 
