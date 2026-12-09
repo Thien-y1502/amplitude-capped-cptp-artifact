@@ -1,4 +1,4 @@
-# Amplitude-Capped Regularization of Impulsive CPTP Words — Reproducibility & Figure Artifact
+# Amplitude-Capped Regularization of Impulsive CPTP Words
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 

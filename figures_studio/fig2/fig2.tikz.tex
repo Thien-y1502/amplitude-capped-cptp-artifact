@@ -81,34 +81,37 @@
   {Ideal $\pi/2$ rotation};
 \draw[oarr, oiBlue] (rotlbl.south) |- ({2.65*cos(-36)}, {2.65*sin(-36)});
 
-% Orthogonal --| callout card for finite pulse U=2 placed cleanly below with zero overlap
-\node[box=oiOrange, text width=3.35cm, anchor=west] (u2card) at (1.55, -2.65) {
+% Orthogonal --| callout card for finite pulse U=2 placed cleanly BELOW the arc (eliminating bottom void & arc overlap!)
+\node[box=oiOrange, text width=3.20cm, anchor=north west] (u2card) at (0.35, -2.88) {
   \btitle{Finite Pulse ($U=2$)}\\[2pt]
-  $y_U \approx -0.69651$\\
-  $z_U \approx +0.20739$
+  $y_U \approx -0.69651$,\;\; $z_U \approx +0.20739$
 };
-\draw[oarr, oiOrange] (u2card.west) -| (PU2);
+\draw[oarr, oiOrange] (u2card.north -| PU2) -- (PU2);
 
 % =====================================================================
 % PANEL (b) RIGHT: INTERACTION-PICTURE CONJUGATION MECHANISM (STRICT --|)
 % =====================================================================
-\node[box=oiSlate, text width=6.15cm, minimum height=1.18cm, anchor=north west] (drift)
+\node[box=oiSlate, text width=6.15cm, minimum height=1.08cm, anchor=north west] (drift)
   at (6.75, 0.35) {
+  \hyphenpenalty=10000\exhyphenpenalty=10000
   \btitle{Dephasing Drift $\mathcal{L}$ ($D_{yz} = \mathrm{diag}(-1,0)$)}\\[2pt]
   Damps transverse $y$ at rate $1$; leaves $z=1$ invariant
 };
 
-\node[box=oiGreen, text width=6.15cm, minimum height=1.18cm, below=0.45cm of drift] (ctrl) {
+\node[box=oiGreen, text width=6.15cm, minimum height=1.08cm, below=0.28cm of drift] (ctrl) {
+  \hyphenpenalty=10000\exhyphenpenalty=10000
   \btitle{Control Rotation $\mathcal{A}$ ($A_{yz} = \bigl(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\bigr)$)}\\[2pt]
-  $[A_{yz},D_{yz}] \neq 0$ rotates dissipative eigendirections
+  $[A_{yz},D_{yz}] \neq 0$ rotates \mbox{dissipative} eigendirections
 };
 
-\node[box=oiOrange, text width=6.15cm, minimum height=1.22cm, below=0.45cm of ctrl] (defect) {
+\node[box=oiOrange, text width=6.15cm, minimum height=1.10cm, below=0.28cm of ctrl] (defect) {
+  \hyphenpenalty=10000\exhyphenpenalty=10000
   \btitle{Conjugation Defect Operator $\mathcal{K}_\theta$}\\[2pt]
   $\mathcal{K}_\theta = e^{\theta\mathcal{A}}\!\bigl(\int_0^1 e^{-v\theta\mathcal{A}}\mathcal{L}e^{v\theta\mathcal{A}}\mathrm{d}v - \mathcal{L}\bigr)e^{h\mathcal{L}}$
 };
 
-\node[box=oiPurple, text width=6.15cm, minimum height=1.18cm, below=0.45cm of defect] (law) {
+\node[box=oiPurple, text width=6.15cm, minimum height=1.08cm, below=0.28cm of defect] (law) {
+  \hyphenpenalty=10000\exhyphenpenalty=10000
   \btitle{Sharp Inverse-Amplitude Response}\\[2pt]
   $\lim_{U\to\infty} \frac{\mathrm{Tr}[\sigma_y(\Phi_U-\Phi_\infty)(\rho_0)]}{\theta/U} = \frac{1}{2}$ ($\kappa = \frac{1}{2} > 0$)
 };
@@ -123,7 +126,7 @@
 \node[hdr, text=oiPurple] (P2title) at ($(drift.north west |- P1title.base)$)
   {(b) Interaction-Picture Ordering Defect Mechanism};
 
-% Bottom of P1box aligned flush with bottom of law!
+% Bottom of P1box aligned flush with bottom of law & u2card!
 \begin{scope}[on background layer]
   \coordinate (P1SW) at (-1.55, 0 |- law.south);
   \coordinate (P1NE) at (5.65, 0 |- rotlbl.north);
